@@ -1,0 +1,48 @@
+{
+  "rules": {
+    "teams": {
+      "1": {
+        ".read": "(auth != null && auth.uid === '8xCaxGfkM0ardhKlKUZpmBCtud52') || (auth != null && auth.uid === 'xBx9qHDU0PUc0IeaBmLUzN4b4Ty2')",
+        "recipes": {
+          ".write": "auth != null && auth.uid === '8xCaxGfkM0ardhKlKUZpmBCtud52'"
+        },
+        "plants": {
+          ".write": "auth != null && auth.uid === '8xCaxGfkM0ardhKlKUZpmBCtud52'"
+        },
+        "live": {
+          ".write": "auth != null && auth.uid === 'xBx9qHDU0PUc0IeaBmLUzN4b4Ty2'"
+        },
+        "jobs": {
+          "$id": {
+            ".write": "(auth != null && auth.uid === 'xBx9qHDU0PUc0IeaBmLUzN4b4Ty2') || ((auth != null && auth.uid === '8xCaxGfkM0ardhKlKUZpmBCtud52') && root.child('teams/1/current/id').val() === $id && root.child('teams/1/current/status').val() === 'CANCELLED' && newData.child('status').val() === 'CANCELLED')"
+          }
+        },
+        "current": {
+          ".write": "newData.exists() && ((auth != null && auth.uid === 'xBx9qHDU0PUc0IeaBmLUzN4b4Ty2') || ((auth != null && auth.uid === '8xCaxGfkM0ardhKlKUZpmBCtud52') && (((data.child('status').val() !== 'RUN' && data.child('status').val() !== 'WAIT' && data.child('status').val() !== 'TARE' && data.child('status').val() !== 'STOPPING') && (newData.child('status').val() === 'TARE' || newData.child('status').val() === 'WAIT') && newData.child('time').val() === now) || (data.child('id').val() === newData.child('id').val() && (((data.child('status').val() === 'WAIT' || data.child('status').val() === 'TARE') && newData.child('status').val() === 'CANCELLED') || (data.child('status').val() === 'RUN' && newData.child('status').val() === 'STOPPING'))))))",
+          ".validate": "newData.hasChildren(['id','time','status']) && newData.child('id').isString() && newData.child('id').val().matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.child('time').isNumber() && (newData.child('status').val() !== 'WAIT' || (newData.hasChildren(['mode','plant','targets']) && newData.child('plant').isString() && (newData.child('mode').val() === 'weight' || newData.child('mode').val() === 'time') && newData.child('targets').hasChildren(['0','1','2','3'])))"
+        }
+      },
+      "2": {
+        ".read": "(auth != null && auth.uid === 'GkyFVJlZVcR3VIF0NTXS5RI6neH3') || (auth != null && auth.uid === 'W5hXydx4j7NFD9nuk6zTNVNUbc92')",
+        "recipes": {
+          ".write": "auth != null && auth.uid === 'GkyFVJlZVcR3VIF0NTXS5RI6neH3'"
+        },
+        "plants": {
+          ".write": "auth != null && auth.uid === 'GkyFVJlZVcR3VIF0NTXS5RI6neH3'"
+        },
+        "live": {
+          ".write": "auth != null && auth.uid === 'W5hXydx4j7NFD9nuk6zTNVNUbc92'"
+        },
+        "jobs": {
+          "$id": {
+            ".write": "(auth != null && auth.uid === 'W5hXydx4j7NFD9nuk6zTNVNUbc92') || ((auth != null && auth.uid === 'GkyFVJlZVcR3VIF0NTXS5RI6neH3') && root.child('teams/2/current/id').val() === $id && root.child('teams/2/current/status').val() === 'CANCELLED' && newData.child('status').val() === 'CANCELLED')"
+          }
+        },
+        "current": {
+          ".write": "newData.exists() && ((auth != null && auth.uid === 'W5hXydx4j7NFD9nuk6zTNVNUbc92') || ((auth != null && auth.uid === 'GkyFVJlZVcR3VIF0NTXS5RI6neH3') && (((data.child('status').val() !== 'RUN' && data.child('status').val() !== 'WAIT' && data.child('status').val() !== 'TARE' && data.child('status').val() !== 'STOPPING') && (newData.child('status').val() === 'TARE' || newData.child('status').val() === 'WAIT') && newData.child('time').val() === now) || (data.child('id').val() === newData.child('id').val() && (((data.child('status').val() === 'WAIT' || data.child('status').val() === 'TARE') && newData.child('status').val() === 'CANCELLED') || (data.child('status').val() === 'RUN' && newData.child('status').val() === 'STOPPING'))))))",
+          ".validate": "newData.hasChildren(['id','time','status']) && newData.child('id').isString() && newData.child('id').val().matches(/^[A-Za-z0-9_-]{1,64}$/) && newData.child('time').isNumber() && (newData.child('status').val() !== 'WAIT' || (newData.hasChildren(['mode','plant','targets']) && newData.child('plant').isString() && (newData.child('mode').val() === 'weight' || newData.child('mode').val() === 'time') && newData.child('targets').hasChildren(['0','1','2','3'])))"
+        }
+      }
+    }
+  }
+}
